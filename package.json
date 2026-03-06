@@ -1,0 +1,9 @@
+{
+  "name": "bro-sidecar",
+  "type": "module",
+  "scripts": {
+    "dev": "bun --watch src/index.ts",
+    "start": "bun src/index.ts",
+    "build:extension": "bun run scripts/build-extension.ts"
+  }
+}

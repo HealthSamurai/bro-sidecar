@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      width: 340px;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      font-size: 13px;
+      color: #e0e0e0;
+      background: #1e1e1e;
+      padding: 12px;
+    }
+    h1 {
+      font-size: 14px;
+      font-weight: 600;
+      margin-bottom: 10px;
+      color: #fff;
+    }
+    .section {
+      margin-bottom: 12px;
+    }
+    .section-title {
+      font-size: 11px;
+      font-weight: 600;
+      color: #999;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      margin-bottom: 6px;
+    }
+    .status {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      margin-bottom: 8px;
+      font-size: 12px;
+    }
+    .dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+    .dot.connected { background: #4caf50; }
+    .dot.disconnected { background: #666; }
+    .url-input {
+      width: 100%;
+      padding: 8px 10px;
+      border: 1px solid #444;
+      border-radius: 6px;
+      background: #2a2a2a;
+      color: #e0e0e0;
+      font-size: 12px;
+      font-family: monospace;
+      margin-bottom: 8px;
+      outline: none;
+    }
+    .url-input:focus { border-color: #4285f4; }
+    .url-input::placeholder { color: #666; }
+    .btn-row {
+      display: flex;
+      gap: 6px;
+    }
+    .btn {
+      flex: 1;
+      padding: 8px 12px;
+      border: none;
+      border-radius: 6px;
+      font-size: 13px;
+      cursor: pointer;
+      font-weight: 500;
+    }
+    .btn-connect {
+      background: #4285f4;
+      color: white;
+    }
+    .btn-connect:hover { background: #3367d6; }
+    .btn-disconnect {
+      background: #f44336;
+      color: white;
+    }
+    .btn-disconnect:hover { background: #d32f2f; }
+    .btn-activate {
+      background: #34a853;
+      color: white;
+    }
+    .btn-activate:hover { background: #2d8e47; }
+    .btn-deactivate {
+      background: #ea4335;
+      color: white;
+    }
+    .btn-deactivate:hover { background: #d33426; }
+    .btn:disabled {
+      background: #333;
+      color: #666;
+      cursor: not-allowed;
+    }
+    .divider {
+      border-top: 1px solid #333;
+      margin: 12px 0;
+    }
+    .session-item {
+      padding: 6px 8px;
+      background: #2a2a2a;
+      border-radius: 4px;
+      margin-bottom: 4px;
+      font-size: 12px;
+    }
+    .session-item .url {
+      color: #8ab4f8;
+      word-break: break-all;
+    }
+    .session-item .title {
+      color: #aaa;
+      font-size: 11px;
+    }
+    .empty {
+      color: #555;
+      font-size: 12px;
+      text-align: center;
+      padding: 8px;
+    }
+    .server-host {
+      color: #8ab4f8;
+      font-family: monospace;
+      font-size: 12px;
+    }
+    #connection-section.hidden,
+    #connected-section.hidden {
+      display: none;
+    }
+  </style>
+</head>
+<body>
+  <h1>Bro Sidecar</h1>
+
+  <!-- Status -->
+  <div class="status">
+    <div class="dot" id="dot"></div>
+    <span id="status-text">Not connected</span>
+  </div>
+
+  <!-- Connect form (shown when disconnected) -->
+  <div id="connection-section" class="section">
+    <div class="section-title">Connection URL</div>
+    <input type="text" class="url-input" id="url-input"
+      placeholder="wss://server.com/sidecar/room/abc-123">
+    <button class="btn btn-connect" id="connect-btn">Connect</button>
+  </div>
+
+  <!-- Connected state (shown when connected) -->
+  <div id="connected-section" class="section hidden">
+    <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:8px;">
+      <span class="server-host" id="server-host"></span>
+      <button class="btn btn-disconnect" id="disconnect-btn" style="flex:0; padding:4px 12px; font-size:12px;">Disconnect</button>
+    </div>
+
+    <div class="divider"></div>
+
+    <div class="section-title">Current Tab</div>
+    <button class="btn" id="toggle-btn" disabled>Loading...</button>
+
+    <div class="divider"></div>
+
+    <div class="section-title">Active Tabs</div>
+    <div id="sessions-list"><div class="empty">No active tabs</div></div>
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+</html>
